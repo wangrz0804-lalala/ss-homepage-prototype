@@ -202,6 +202,24 @@
   .qa .b .t{font-size:14px;font-weight:800}
   .qa .b .s{font-size:10.5px;color:var(--mut)}
   .qa .b .ic{font-size:16px;margin-bottom:2px}
+  .qa .b.one{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding:13px 14px}
+  .qa .b.one .ic{margin:0;width:40px;height:40px;flex:0 0 40px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(216,255,62,.12);border-radius:12px}
+  .qa .b.one .txt{flex:1;min-width:0}
+  .qa .b.one .go{color:var(--mut);font-size:20px;font-weight:700}
+  .tcarousel{position:relative}
+  .tchead2{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .tchead2 .lbl{font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.3px}
+  .tchead2 .lbl b{color:var(--txt)}
+  .tchead2 .hint{font-size:10px;color:var(--mut2)}
+  .ttrack{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .ttrack::-webkit-scrollbar{display:none}
+  .ttrack .tslide{flex:0 0 90%;scroll-snap-align:start}
+  .ttrack .tslide .tcard{height:100%}
+  .tdots{display:flex;gap:5px;justify-content:center;margin-top:9px}
+  .tdots i{width:6px;height:6px;border-radius:50%;background:var(--mut2);transition:.2s}
+  .tdots i.on{background:var(--lime);width:16px;border-radius:3px}
+  .tcard.done{opacity:.72;border-left-color:var(--mut2)}
+  .tcard.done .tb{background:rgba(150,150,150,.14)}
   .linkbtn{display:block;width:100%;text-align:center;background:none;border:none;color:var(--lime);
     font:inherit;font-size:13px;font-weight:700;padding:12px;cursor:pointer}
 
@@ -594,21 +612,48 @@
         <div class="logo">SMART<span>SHOT</span></div>
       </div>
       <div class="body">
-        <div class="tcard" onclick="openTourney()">
-          <div class="tchead"><div class="tb">🏆</div>
-            <div class="ti"><div class="tt">橙狮青少年网球冠军系列赛</div>
-              <div class="ts"><span class="live"></span>2026 年度总决赛 · 进行中</div></div>
-            <div class="tg">赛程 ›</div></div>
-          <div class="tmeta"><b>4 个组别</b><span class="sep">·</span><b>64 名选手</b><span class="sep">·</span>决赛 <b>11.15</b><span class="sep">·</span>今日 6 场</div>
-          <div class="tlive"><div class="tltag">半决赛进行中</div>
-            <div class="tls"><span class="nm">杨景添<i>[1]</i></span><span class="sc"><b class="w">6</b><b class="cur">4</b></span></div>
-            <div class="tls"><span class="nm">陈珑逸<i>[2]</i></span><span class="sc"><b>4</b><b class="cur">2</b></span></div></div>
+        <div class="tcarousel">
+          <div class="tchead2"><div class="lbl">橙狮青少年网球冠军系列赛 · <b>3 场赛事</b></div><div class="hint">‹ 滑动切换 ›</div></div>
+          <div class="ttrack">
+            <div class="tslide"><div class="tcard" onclick="openTourney()">
+              <div class="tchead"><div class="tb">🏆</div>
+                <div class="ti"><div class="tt">2026 年度总决赛</div>
+                  <div class="ts"><span class="live"></span>半决赛 · 进行中</div></div>
+                <div class="tg">赛程 ›</div></div>
+              <div class="tmeta"><b>4 个组别</b><span class="sep">·</span><b>64 名选手</b><span class="sep">·</span>今日 6 场</div>
+              <div class="tlive"><div class="tltag">半决赛进行中</div>
+                <div class="tls"><span class="nm">杨景添<i>[1]</i></span><span class="sc"><b class="w">6</b><b class="cur">4</b></span></div>
+                <div class="tls"><span class="nm">陈珑逸<i>[2]</i></span><span class="sc"><b>4</b><b class="cur">2</b></span></div></div>
+            </div></div>
+            <div class="tslide"><div class="tcard up" onclick="openTourney()">
+              <div class="tchead"><div class="tb">🏆</div>
+                <div class="ti"><div class="tt">2026 年度总决赛 · 决赛</div>
+                  <div class="ts"><span class="done"></span>11.15 开打 · 未开始</div></div>
+                <div class="tg">预告 ›</div></div>
+              <div class="tmeta"><b>对阵</b>半决赛胜者 A <span class="sep">vs</span> B<span class="sep">·</span>决赛日 <b>11.15</b></div>
+              <div class="tlive" style="border-style:dashed"><div class="tltag" style="color:#8fb4ff">即将开始</div>
+                <div class="tls"><span class="nm">杨景添 / 陈珑逸 之胜者</span><span class="sc"><b>—</b></span></div>
+                <div class="tls"><span class="nm">半决赛另一组胜者</span><span class="sc"><b>—</b></span></div></div>
+            </div></div>
+            <div class="tslide"><div class="tcard done" onclick="openTourney()">
+              <div class="tchead"><div class="tb">🏆</div>
+                <div class="ti"><div class="tt">华东分站赛</div>
+                  <div class="ts"><span class="done"></span>已结束 · 10.20 落幕</div></div>
+                <div class="tg">战报 ›</div></div>
+              <div class="tmeta"><b>冠军</b>杨景添<span class="sep">·</span>你的成绩 <b>八强</b></div>
+              <div class="tlive"><div class="tltag" style="color:var(--mut)">决赛回顾</div>
+                <div class="tls"><span class="nm">杨景添<i>[1]</i></span><span class="sc"><b class="w">4</b><b class="w">2</b></span></div>
+                <div class="tls"><span class="nm">李郑晔<i>[3]</i></span><span class="sc"><b>2</b><b>1</b></span></div></div>
+            </div></div>
+          </div>
+          <div class="tdots"><i class="on"></i><i></i><i></i></div>
         </div>
         <h2 class="hero" style="font-size:23px">Hi，Alex</h2>
         <div class="sec">快速开始</div>
         <div class="qa">
-          <div class="b"><div class="ic">🎾</div><div class="t">开启记录</div><div class="s">扫码开台 · 训练对拉</div></div>
-          <div class="b"><div class="ic">🏆</div><div class="t">打比赛</div><div class="s">计分模式 · 赛事</div></div>
+          <div class="b one"><div class="ic">🎾</div>
+            <div class="txt"><div class="t">开始打球</div><div class="s">扫码开台 · 训练对拉 / 计分比赛，一个入口</div></div>
+            <div class="go">›</div></div>
         </div>
 
         <div class="sec">最近记录 <span class="ai">AI COACH</span></div>
@@ -1068,6 +1113,17 @@
   function openLive(){document.getElementById('loly').classList.add('on');}
   function closeLive(){document.getElementById('loly').classList.remove('on');}
   let ls=1*3600+43*60+23;setInterval(()=>{ls++;const e=document.getElementById('ltimer');if(e)e.textContent=[Math.floor(ls/3600),Math.floor(ls%3600/60),ls%60].map(x=>String(x).padStart(2,'0')).join(':')},1000);
+
+  // 赛事轮播：滑动时同步指示器
+  document.querySelectorAll('.tcarousel').forEach(function(car){
+    var track=car.querySelector('.ttrack'), dots=car.querySelectorAll('.tdots i');
+    if(!track||!dots.length) return;
+    track.addEventListener('scroll',function(){
+      var idx=Math.round(track.scrollLeft/(track.scrollWidth/dots.length));
+      idx=Math.max(0,Math.min(dots.length-1,idx));
+      dots.forEach(function(d,i){d.classList.toggle('on',i===idx);});
+    },{passive:true});
+  });
 </script>
 </body>
 </html>
